@@ -164,8 +164,10 @@ void handleCommand(String cmd) {
   action.toLowerCase();
 
   if (target == "relay") {
+    if (action != "status" && action != "?") _demoState = DEMO_IDLE;
     handleRelayCommand(action);
   } else if (target == "player") {
+    if (action != "status" && action != "?") _demoState = DEMO_IDLE;
     handlePlayerCommand(action);
   } else {
     Serial.print("[System] Unknown target: ");

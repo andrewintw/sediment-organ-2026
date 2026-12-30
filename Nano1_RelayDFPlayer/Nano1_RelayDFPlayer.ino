@@ -18,9 +18,9 @@
 const int RELAY_PIN = 4;              // D4 控制繼電器
 const bool RELAY_ACTIVE_HIGH = true;  // 觸發電位設定：true = 高電位觸發 (HIGH=ON)
 
-const int DF_RX_PIN = 9;              // Nano D9 接 DFPlayer TX
-const int DF_TX_PIN = 10;             // Nano D10 接 DFPlayer RX
-const uint8_t DF_VOLUME = 22;         // DFPlayer 音量 (0 ~ 30)
+const int DF_RX_PIN = 9;       // Nano D9 接 DFPlayer TX
+const int DF_TX_PIN = 10;      // Nano D10 接 DFPlayer RX
+const uint8_t DF_VOLUME = 22;  // DFPlayer 音量 (0 ~ 30)
 
 // ==========================================
 // 主程式區 (你的業務邏輯寫在這裡)

@@ -83,7 +83,21 @@ void loop() {
 
     // 數字指令：手動設定 PWM duty（0~255）
     if (isDigit(cmd)) {
-      int duty = constrain(Serial.parseInt(), 0, 255);
+      int duty = 0;
+      unsigned long t0 = millis();
+      while (millis() - t0 < 100) {  // 最多等 100ms 收完整數字（避免 parseInt 1000ms 阻塞）
+        if (Serial.available() == 0) continue;
+        char c = Serial.peek();
+        if (isDigit(c)) {
+          duty = duty * 10 + (Serial.read() - '0');
+          if (duty > 255) duty = 255;
+          t0 = millis();
+        } else {
+          char tail = Serial.read();  // 吃掉 \r/\n 等非數字字元
+          if (tail == '\n') break;
+        }
+      }
+      duty = constrain(duty, 0, 255);
       _mode = MODE_MANUAL;
       mosSetDuty((uint8_t)duty);
       if (!_plotterMode) {
@@ -140,14 +154,25 @@ void handleCommand(char cmd, int potAvg) {
   }
 }
 
-// 讀取可變電阻平均值，降低機械抖動
+// 以滑動平均讀取可變電阻，避免 delay() 阻塞 mosUpdate()
 int readPotAvg() {
-  long sum = 0;
-  for (int i = 0; i < SAMPLE_COUNT; i++) {
-    sum += analogRead(POT_PIN);
-    delay(2);  // 短暫取樣間隔（僅測試用，正式邏輯避免阻塞）
+  static int samples[SAMPLE_COUNT];
+  static int index = 0;
+  static long sum = 0;
+  static int count = 0;
+
+  int reading = analogRead(POT_PIN);
+  if (count < SAMPLE_COUNT) {
+    samples[index] = reading;
+    sum += reading;
+    count++;
+  } else {
+    sum -= samples[index];
+    samples[index] = reading;
+    sum += reading;
   }
-  return (int)(sum / SAMPLE_COUNT);
+  index = (index + 1) % SAMPLE_COUNT;
+  return (int)(sum / count);
 }
 
 // 輸出目前狀態（Plotter 模式輸出純數字）

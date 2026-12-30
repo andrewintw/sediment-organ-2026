@@ -10,10 +10,10 @@
 // ==========================================
 // 系統參數設定區 (硬體規格與測試參數改這裡即可)
 // ==========================================
-const int MOS_PIN = 5;                         // D5 PWM 輸出腳位（Nano 支援 PWM）
-const bool MOS_ACTIVE_HIGH = true;             // 觸發極性：true = HIGH/PWM 導通（XY-MOS 常見），false = 反相
-const int SPEED_POT_PIN = A0;                  // 可變電阻輸入腳位（用於調整呼吸速度）
-const bool USE_SPEED_POT = false;              // 是否啟用 A0 可變電阻調整呼吸速度
+const int MOS_PIN = 5;              // D5 PWM 輸出腳位（Nano 支援 PWM）
+const bool MOS_ACTIVE_HIGH = true;  // 觸發極性：true = HIGH/PWM 導通（XY-MOS 常見），false = 反相
+const int SPEED_POT_PIN = A0;       // 可變電阻輸入腳位（用於調整呼吸速度）
+const bool USE_SPEED_POT = false;   // 是否啟用 A0 可變電阻調整呼吸速度
 
 const uint8_t BREATHE_MIN_DUTY = 0;            // 呼吸最小亮度 (0~255)
 const uint8_t BREATHE_MAX_DUTY = 255;          // 呼吸最大亮度 (0~255)

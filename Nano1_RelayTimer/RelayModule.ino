@@ -31,6 +31,8 @@ void relayTurnOnFor(unsigned long durationSeconds) {
   _relayIsOn = true;
   _relayAutoOff = true;
   _relayStartTime = millis();
+  const unsigned long maxSeconds = 4294967UL;  // 防止 durationSeconds * 1000UL 溢位
+  if (durationSeconds > maxSeconds) durationSeconds = maxSeconds;
   _relayDuration = durationSeconds * 1000UL;  // 自動轉換為毫秒並防溢位
 }
 

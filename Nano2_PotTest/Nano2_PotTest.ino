@@ -8,10 +8,10 @@
 // ==========================================
 // 系統參數設定區 (硬體規格與測試參數改這裡即可)
 // ==========================================
-const int POT_PIN = A0;                          // 可變電阻中腳接到 A0
-const unsigned long PRINT_INTERVAL_MS = 50;      // 序列埠輸出間隔（毫秒，越小曲線越滑順）
-const int SAMPLE_COUNT = 10;                     // 平均採樣次數，降低抖動
-const bool PLOTTER_MODE = false;                  // true=Serial Plotter 純數字輸出；false=文字除錯輸出
+const int POT_PIN = A0;                      // 可變電阻中腳接到 A0
+const unsigned long PRINT_INTERVAL_MS = 50;  // 序列埠輸出間隔（毫秒，越小曲線越滑順）
+const int SAMPLE_COUNT = 10;                 // 平均採樣次數，降低抖動
+const bool PLOTTER_MODE = false;             // true=Serial Plotter 純數字輸出；false=文字除錯輸出
 
 // ==========================================
 // 主程式區 (你的業務邏輯寫在這裡)

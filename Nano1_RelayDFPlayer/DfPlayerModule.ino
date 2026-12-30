@@ -51,8 +51,10 @@ void playTrack(int trackNumber) {
   _isPlaying = true;
   _isPaused = false;
 
-  Serial.print("[MP3] Playing /mp3/000");
-  Serial.print(trackNumber);
+  char trackBuf[8];
+  snprintf(trackBuf, sizeof(trackBuf), "%04d", trackNumber);
+  Serial.print("[MP3] Playing /mp3/");
+  Serial.print(trackBuf);
   Serial.println("...");
 }
 
